@@ -428,6 +428,7 @@ export default function CreateTripPage() {
 
               {step < 4 ? (
                 <button 
+                  key="btn-continue"
                   type="button" 
                   onClick={nextStep}
                   disabled={step === 1 && (plannerMode === 'single' ? !destination : multiDestinations.filter(d => d.trim() !== '').length === 0)}
@@ -438,6 +439,7 @@ export default function CreateTripPage() {
                 </button>
               ) : (
                 <button 
+                  key="btn-submit"
                   type="submit"
                   className="flex items-center space-x-1.5 bg-accent-500 hover:bg-accent-600 text-white font-bold px-6 py-2.5 rounded-xl transition shadow-neon-emerald"
                 >
