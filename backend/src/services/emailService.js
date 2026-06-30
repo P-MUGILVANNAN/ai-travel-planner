@@ -4,13 +4,13 @@ export const sendOTPEmail = async (email, otp) => {
   const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-      user: process.env.EMAIL_USER || 'mugilvannanpichai02@gmail.com',
-      pass: process.env.EMAIL_PASS || 'iisqrdrlnlrpvgwg'
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS
     }
   });
 
   const mailOptions = {
-    from: `"AI Travel Planner" <${process.env.EMAIL_USER || 'mugilvannanpichai02@gmail.com'}>`,
+    from: `"AI Travel Planner" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: 'AI Travel Planner - Reset Password OTP',
     html: `

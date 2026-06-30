@@ -1,9 +1,18 @@
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import dns from 'dns';
 
 // Import Mongoose Models (needed for direct command-line seeding)
 import User from '../models/User.js';
+
+
+// Set DNS servers to Google Public DNS to resolve MongoDB Atlas SRV query records
+try {
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+} catch (error) {
+  console.warn('>>> Warning: Could not set custom DNS servers, using system default.');
+}
 
 dotenv.config();
 
