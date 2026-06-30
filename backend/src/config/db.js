@@ -1,5 +1,13 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import dns from 'dns';
+
+// Set DNS servers to Google Public DNS to resolve MongoDB Atlas SRV query records
+try {
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+} catch (error) {
+  console.warn('>>> Warning: Could not set custom DNS servers, using system default.');
+}
 
 dotenv.config();
 
@@ -19,6 +27,7 @@ export const connectDB = async () => {
     console.log('>>> Connected to MongoDB database successfully.');
   } catch (error) {
     console.warn('\n>>> WARNING: MongoDB connection failed.');
+    console.error('>>> Connection error details:', error.message || error);
     console.warn('>>> Backend will run in fallback Local Memory Storage Mode.');
     console.warn(`>>> Connection string attempted: ${MONGODB_URI}\n`);
     isConnected = false;
