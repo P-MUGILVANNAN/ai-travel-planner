@@ -27,11 +27,6 @@ const TRAVEL_STYLES = [
   { id: 'couple', name: 'Couple 💖', desc: 'Romantic dinners, scenic views' }
 ];
 
-const INTERESTS_LIST = [
-  'sightseeing', 'culture', 'history', 'food', 'nature', 
-  'shopping', 'museums', 'nightlife', 'photography', 'beaches', 
-  'hiking', 'art', 'spas', 'cafes'
-];
 
 export default function CreateTripPage() {
   const navigate = useNavigate();
@@ -49,7 +44,7 @@ export default function CreateTripPage() {
   const [travelers, setTravelers] = useState(1);
   const [budget, setBudget] = useState(25000);
   const [travelStyle, setTravelStyle] = useState('couple');
-  const [interests, setInterests] = useState<string[]>([]);
+
   const [foodPreference, setFoodPreference] = useState('anything');
   const [pace, setPace] = useState('moderate');
 
@@ -98,14 +93,6 @@ export default function CreateTripPage() {
     return () => clearInterval(interval);
   }, [loading]);
 
-  const handleInterestToggle = (interest: string) => {
-    setInterests(prev => 
-      prev.includes(interest) 
-        ? prev.filter(i => i !== interest) 
-        : [...prev, interest]
-    );
-  };
-
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -120,7 +107,6 @@ export default function CreateTripPage() {
       travelers,
       budget,
       travelStyle,
-      interests,
       foodPreference,
       pace
     };
@@ -140,7 +126,7 @@ export default function CreateTripPage() {
     }
   };
 
-  const nextStep = () => setStep(prev => Math.min(prev + 1, 5));
+  const nextStep = () => setStep(prev => Math.min(prev + 1, 4));
   const prevStep = () => setStep(prev => Math.max(prev - 1, 1));
 
   return (
@@ -163,7 +149,7 @@ export default function CreateTripPage() {
             <div className="flex items-center justify-between border-b border-slatebg-border pb-4">
               <div>
                 <h2 className="text-2xl font-extrabold text-white">Vacation Designer</h2>
-                <p className="text-slate-400 text-xs mt-1">Answer 5 quick inputs to customize your plan</p>
+                <p className="text-slate-400 text-xs mt-1">Answer 4 quick inputs to customize your plan</p>
               </div>
               <div className="flex items-center space-x-1 text-xs text-slate-500 font-bold">
                 <span className={step >= 1 ? 'text-brand-400' : ''}>1</span>
@@ -173,8 +159,6 @@ export default function CreateTripPage() {
                 <span className={step >= 3 ? 'text-brand-400' : ''}>3</span>
                 <span>•</span>
                 <span className={step >= 4 ? 'text-brand-400' : ''}>4</span>
-                <span>•</span>
-                <span className={step >= 5 ? 'text-brand-400' : ''}>5</span>
               </div>
             </div>
 
@@ -427,36 +411,6 @@ export default function CreateTripPage() {
               </div>
             )}
 
-            {/* STEP 5: Interests Checklist */}
-            {step === 5 && (
-              <div className="space-y-6 fade-in">
-                <h3 className="text-lg font-bold text-white flex items-center space-x-2">
-                  <Heart className="h-5 w-5 text-brand-500" />
-                  <span>Select vacation interest tags (Multiple tags)</span>
-                </h3>
-
-                <div className="flex flex-wrap gap-2.5">
-                  {INTERESTS_LIST.map(interest => {
-                    const isSelected = interests.includes(interest);
-                    return (
-                      <button 
-                        key={interest}
-                        type="button"
-                        onClick={() => handleInterestToggle(interest)}
-                        className={`px-4 py-2 rounded-full border text-xs font-semibold uppercase tracking-wider transition ${
-                          isSelected 
-                            ? 'border-brand-500 bg-brand-500 text-white shadow-neon' 
-                            : 'border-slatebg-border bg-slatebg bg-opacity-40 text-slate-400 hover:border-slate-700'
-                        }`}
-                      >
-                        {interest}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
             {/* Form actions navigation */}
             <div className="flex items-center justify-between border-t border-slatebg-border pt-6">
               {step > 1 ? (
@@ -472,7 +426,7 @@ export default function CreateTripPage() {
                 <div />
               )}
 
-              {step < 5 ? (
+              {step < 4 ? (
                 <button 
                   type="button" 
                   onClick={nextStep}

@@ -34,9 +34,6 @@ const TripSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  interests: [{
-    type: String
-  }],
   foodPreference: {
     type: String,
     default: ''

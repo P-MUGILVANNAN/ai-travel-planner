@@ -4,16 +4,10 @@ import dotenv from 'dotenv';
 
 // Import Mongoose Models (needed for direct command-line seeding)
 import User from '../models/User.js';
-import Trip from '../models/Trip.js';
-import Itinerary from '../models/Itinerary.js';
-import Expense from '../models/Expense.js';
-import Collaborator from '../models/Collaborator.js';
-import Chat from '../models/Chat.js';
-import Notification from '../models/Notification.js';
 
 dotenv.config();
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ai-travel-planner';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 const storage = {
   users: [
@@ -36,125 +30,12 @@ const storage = {
       createdAt: new Date()
     }
   ],
-  trips: [
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439013'),
-      user: new mongoose.Types.ObjectId('607f1f77bcf86cd799439011'),
-      sourceCity: 'Chennai',
-      destination: 'Pondicherry',
-      startDate: new Date(Date.now() + 86400000 * 5).toISOString(),
-      endDate: new Date(Date.now() + 86400000 * 10).toISOString(),
-      travelers: 2,
-      budget: 35000,
-      travelStyle: 'couple',
-      interests: ['sightseeing', 'culture', 'food'],
-      foodPreference: 'anything',
-      pace: 'moderate',
-      createdAt: new Date()
-    }
-  ],
-  itineraries: [
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439014'),
-      tripId: new mongoose.Types.ObjectId('607f1f77bcf86cd799439013'),
-      destination: 'Pondicherry',
-      duration: 6,
-      travelStyle: 'couple',
-      estimatedTotalCost: 28500,
-      currency: 'INR',
-      packingList: ['ID Card', 'Sunscreen', 'Umbrella', 'Cotton clothes', 'Indian Rupees'],
-      budgetBreakdown: {
-        accommodation: 12000,
-        food: 6000,
-        transport: 4000,
-        activities: 6500
-      },
-      days: [
-        {
-          dayNumber: 1,
-          theme: 'Arrival & French Quarter Walk',
-          activities: [
-            {
-              timeBlock: '10:00 AM - 11:30 AM',
-              title: 'Hotel Check-in',
-              description: 'Check in at Villa Shanti Hotel, unpack, and refresh.',
-              cost: 2000,
-              category: 'lodging',
-              locationName: 'Villa Shanti Heritage Hotel',
-              coordinates: { lat: 11.9416, lng: 79.8083 }
-            },
-            {
-              timeBlock: '01:00 PM - 02:30 PM',
-              title: 'Lunch at Surguru Veg',
-              description: 'Historic local restaurant serving soft idlis and traditional South Indian thali.',
-              cost: 450,
-              category: 'dining',
-              locationName: 'Surguru Veg Restaurant',
-              coordinates: { lat: 11.9425, lng: 79.8091 }
-            },
-            {
-              timeBlock: '08:00 PM - 10:00 PM',
-              title: 'Promenade Beach Walk',
-              description: 'Enjoy panoramic night views along the illuminated rocky beach beachline.',
-              cost: 0,
-              category: 'activity',
-              locationName: 'Promenade Beach road',
-              coordinates: { lat: 11.9431, lng: 79.8105 }
-            }
-          ]
-        }
-      ],
-      createdAt: new Date()
-    }
-  ],
-  expenses: [
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439015'),
-      tripId: new mongoose.Types.ObjectId('607f1f77bcf86cd799439013'),
-      title: 'Auroville Entry Tour',
-      amount: 500,
-      category: 'activities',
-      date: new Date().toISOString(),
-      paidBy: new mongoose.Types.ObjectId('607f1f77bcf86cd799439011')
-    },
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439016'),
-      tripId: new mongoose.Types.ObjectId('607f1f77bcf86cd799439013'),
-      title: 'Villa Shanti deposit',
-      amount: 4000,
-      category: 'hotels',
-      date: new Date().toISOString(),
-      paidBy: new mongoose.Types.ObjectId('607f1f77bcf86cd799439011')
-    }
-  ],
-  collaborators: [
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439017'),
-      tripId: new mongoose.Types.ObjectId('607f1f77bcf86cd799439013'),
-      email: 'friend@example.com',
-      role: 'viewer',
-      status: 'pending'
-    }
-  ],
-  chats: [
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439018'),
-      tripId: new mongoose.Types.ObjectId('607f1f77bcf86cd799439013'),
-      sender: 'ai',
-      content: 'Welcome to your travel plan for Pondicherry! Let me know if you would like to customize anything.',
-      timestamp: new Date()
-    }
-  ],
-  notifications: [
-    {
-      _id: new mongoose.Types.ObjectId('607f1f77bcf86cd799439019'),
-      userId: new mongoose.Types.ObjectId('607f1f77bcf86cd799439011'),
-      title: 'New Trip Created',
-      message: 'Your itinerary for Pondicherry has been generated successfully!',
-      read: false,
-      createdAt: new Date()
-    }
-  ]
+  trips: [],
+  itineraries: [],
+  expenses: [],
+  collaborators: [],
+  chats: [],
+  notifications: []
 };
 
 export const mockDb = {
@@ -374,22 +255,10 @@ async function seed() {
 
     // Clear existing data
     await User.deleteMany({});
-    await Trip.deleteMany({});
-    await Itinerary.deleteMany({});
-    await Expense.deleteMany({});
-    await Collaborator.deleteMany({});
-    await Chat.deleteMany({});
-    await Notification.deleteMany({});
-    console.log('Cleared existing MongoDB collections.');
+    console.log('Cleared existing MongoDB User collection.');
 
     // Insert seeder records
     await User.insertMany(storage.users);
-    await Trip.insertMany(storage.trips);
-    await Itinerary.insertMany(storage.itineraries);
-    await Expense.insertMany(storage.expenses);
-    await Collaborator.insertMany(storage.collaborators);
-    await Chat.insertMany(storage.chats);
-    await Notification.insertMany(storage.notifications);
 
     console.log('>>> Database seeded successfully!');
     await mongoose.disconnect();

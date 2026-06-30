@@ -42,7 +42,6 @@ class ItineraryRequest(BaseModel):
     travelers: int
     budget: float
     travelStyle: str
-    interests: List[str]
     foodPreference: str
     pace: str
 
@@ -200,7 +199,6 @@ async def generate_itinerary(req: ItineraryRequest):
         "travelers": req.travelers,
         "budget": req.budget,
         "travelStyle": req.travelStyle,
-        "interests": req.interests,
         "foodPreference": req.foodPreference,
         "pace": req.pace
     }

@@ -21,7 +21,6 @@ export const createTrip = async (req, res) => {
     travelers,
     budget,
     travelStyle,
-    interests,
     foodPreference,
     pace
   } = req.body;
@@ -43,7 +42,6 @@ export const createTrip = async (req, res) => {
         travelers: travelers || 1,
         budget: budget || 0,
         travelStyle,
-        interests: interests || [],
         foodPreference: foodPreference || '',
         pace: pace || 'moderate'
       });
@@ -57,7 +55,6 @@ export const createTrip = async (req, res) => {
         travelers: travelers || 1,
         budget: budget || 0,
         travelStyle,
-        interests: interests || [],
         foodPreference: foodPreference || '',
         pace: pace || 'moderate'
       });
@@ -81,7 +78,6 @@ export const createTrip = async (req, res) => {
         travelers: travelers || 1,
         budget: budget || 0,
         travelStyle,
-        interests: interests || [],
         foodPreference: foodPreference || '',
         pace: pace || 'moderate'
       }, { timeout: 45000 }); // 45 seconds timeout
